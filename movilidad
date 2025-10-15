@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movilidad Sostenible - Tu Recomendación</title>
+    <style>
+        :root {
+            --color-primary: #007BFF;
+            --color-secondary: #28a745;
+            --color-background: #f8f9fa;
+            --color-card-bg: #ffffff;
+            --color-text: #343a40;
+            --color-shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--color-card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px var(--color-shadow);
+        }
+
+        h1 {
+            color: var(--color-primary);
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: 10px;
+        }
+
+        .question-card {
+            background-color: #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--color-secondary);
+            transition: all 0.3s ease;
+        }
+        
+        .question-card.hidden {
+            display: none;
+        }
+
+        .question-card h3 {
+            margin-top: 0;
+            color: var(--color-text);
+            font-size: 1.2em;
+        }
+
+        .option-group label {
+            display: block;
+            background-color: #fff;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s, box-shadow 0.2s;
+            border: 1px solid #ced4da;
+        }
+
+        .option-group label:hover {
+            background-color: #f1f3f5;
+        }
+
+        .option-group input[type="radio"]:checked + span {
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+
+        .option-group input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #result {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 10px;
+            background-color: #e6f7ff; /* Fondo para el resultado */
+            border: 2px solid var(--color-primary);
+        }
+
+        #result h2 {
+            color: var(--color-primary);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        #result h3 {
+            color: var(--color-secondary);
+            border-bottom: 1px dashed #ced4da;
+            padding-bottom: 5px;
+            margin-top: 20px;
+        }
+
+        .ia-note {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Descubre tu Medio de Transporte Ideal</h1>
+        <form id="quizForm">
+
+            <div class="question-card" data-q="1">
+                <h3>Pregunta 1 de 6: ¿Cuál es la distancia aproximada de tu trayecto diario (solo ida)?</h3>
+                <div class="option-group">
+                    <label><input type="radio" name="q1" value="a" required> <span>Menos de 5 km</span></label>
+                    <label><input type="radio" name="q1" value="b"> <span>Entre 5 y 15 km</span></label>
+                    <label><input type="radio" name="q1" value="c"> <span>Entre 15 y 30 km</span></label>
+                    <label><input type="radio" name="q1" value="d"> <span>Más de 30 km</span></label>
+                </div>
+            </div>
+
+            <div class="question-card hidden" data-q="2">
+                <h3>Pregunta 2 de 6: ¿Cuál es el motivo principal de tus desplazamientos?</h3>
+                <div class="option-group">
+                    <label><input type="radio" name="q2" value="a" required> <span>Ir al trabajo/estudio</span></label>
+                    <label><input type="radio" name="q2" value="b"> <span>Ocio y tiempo libre</span></label>
+                    <label><input type="radio" name="q2" value="c"> <span>Recados y compras (a menudo con objetos grandes)</span></label>
+                    <label><input type="radio" name="q2" value="d"> <span>Mixto</span></label>
+                </div>
+            </div>
+
+            <div class="question-card hidden" data-q="3">
+                <h3>Pregunta 3 de 6: ¿Qué es lo más importante para ti en un medio de transporte?</h3>
+                <div class="option-group">
+                    <label><input type="radio" name="q3" value="a" required> <span>Velocidad y ahorrar tiempo</span></label>
+                    <label><input type="radio" name="q3" value="b"> <span>Ahorrar dinero (costo inicial y operativo bajo)</span></label>
+                    <label><input type="radio" name="q3" value="c"> <span>Hacer ejercicio y ser ecológico</span></label>
+                    <label><input type="radio" name="q3" value="d"> <span>Comodidad y flexibilidad (capacidad de llevar personas/objetos)</span></label>
+                </div>
+            </div>
+            
+            <div class="question-card hidden" data-q="4">
+                <h3>Pregunta 4 de 6: ¿Normalmente viajas solo o acompañado?</h3>
+                <div class="option-group">
+                    <label><input type="radio" name="q4" value="a" required> <span>Siempre solo</span></label>
+                    <label><input type="radio" name="q4" value="b"> <span>A veces con una persona más</span></label>
+                    <label><input type="radio" name="q4" value="c"> <span>Frecuentemente con varias personas o familia</span></label>
+                </div>
+            </div>
+
+            <div class="question-card hidden" data-q="5">
+                <h3>Pregunta 5 de 6: ¿Con qué frecuencia necesitas transportar objetos voluminosos (compras grandes, equipaje)?</h3>
+                <div class="option-group">
+                    <label><input type="radio" name="q5" value="a" required> <span>Casi nunca/nunca</span></label>
+                    <label><input type="radio" name="q5" value="b"> <span>Ocasionalmente</span></label>
+                    <label><input type="radio" name="q5" value="c"> <span>A menudo</span></label>
+                </div>
+            </div>
+
+            <div class="question-card hidden" data-q="6">
+                <h3>Pregunta 6 de 6: ¿Cómo describirías tu interés en la actividad física durante tus trayectos?</h3>
+                <div class="option-group">
+                    <label><input type="radio" name="q6" value="a" required> <span>Alto, me encanta moverme</span></label>
+                    <label><input type="radio" name="q6" value="b"> <span>Moderado, no me importa un poco de ejercicio</span></label>
+                    <label><input type="radio" name="q6" value="c"> <span>Bajo, prefiero evitar el esfuerzo</span></label>
+                </div>
+            </div>
+
+            <button type="submit" id="submitBtn">Obtener mi Recomendación</button>
+        </form>
+
+        <div id="result" style="display:none;">
+            </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('quizForm');
+        const resultDiv = document.getElementById('result');
+        const questions = document.querySelectorAll('.question-card');
+        let currentQuestion = 1;
+
+        // Mostrar la primera pregunta y ocultar el botón
+        questions.forEach((q, index) => {
+            if (index > 0) q.classList.add('hidden');
+        });
+        document.getElementById('submitBtn').style.display = 'none';
+
+        // Lógica para avanzar entre preguntas
+        form.addEventListener('change', (event) => {
+            const questionNumber = parseInt(event.target.closest('.question-card').dataset.q);
+            if (questionNumber === currentQuestion) {
+                const nextQuestionCard = document.querySelector(`[data-q="${currentQuestion + 1}"]`);
+                if (nextQuestionCard) {
+                    setTimeout(() => {
+                        nextQuestionCard.classList.remove('hidden');
+                        currentQuestion++;
+                        // Si es la última pregunta visible, mostrar el botón de enviar
+                        if (currentQuestion > 6) {
+                            document.getElementById('submitBtn').style.display = 'block';
+                        }
+                    }, 300); // Pequeña pausa para mejor experiencia
+                } else {
+                    document.getElementById('submitBtn').style.display = 'block';
+                }
+            }
+        });
+
+
+        // Lógica de la "IA" de recomendación
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Recoger todas las respuestas
+            const answers = {
+                q1: document.querySelector('input[name="q1"]:checked').value, // Distancia
+                q2: document.querySelector('input[name="q2"]:checked').value, // Motivo
+                q3: document.querySelector('input[name="q3"]:checked').value, // Prioridad
+                q4: document.querySelector('input[name="q4"]:checked').value, // Acompañamiento
+                q5: document.querySelector('input[name="q5"]:checked').value, // Carga
+                q6: document.querySelector('input[name="q6"]:checked').value  // Actividad Física
+            };
+
+            // --- Lógica de Puntuación y Recomendación (Simulación de IA) ---
+            let recommendation = 'Transporte Público/Uso Mixto';
+            let justification = 'Tus preferencias indican una necesidad de flexibilidad y versatilidad. El transporte público, combinado con caminatas o taxis/apps para la última milla, puede ser la opción más práctica y económica, especialmente si tu trayecto es muy largo o tienes que viajar frecuentemente acompañado.';
+
+            // Definición de Puntos Clave
+            const isShortDistance = answers.q1 === 'a'; // Menos de 5 km
+            const isMediumDistance = answers.q1 === 'b' || answers.q1 === 'c'; // 5 a 30 km
+            const isHighActivity = answers.q6 === 'a' || answers.q6 === 'b'; // Alto o Moderado
+            const isLowActivity = answers.q6 === 'c'; // Bajo
+            const wantsSpeed = answers.q3 === 'a';
+            const wantsExercise = answers.q3 === 'c';
+            const wantsSavings = answers.q3 === 'b';
+            const travelsSolo = answers.q4 === 'a';
+            const needsCarrying = answers.q4 === 'c' || answers.q5 === 'c' || answers.q2 === 'c'; // Frecuentemente con varios O Necesidad de Carga A menudo O Recados/Compras.
+            
+            // Reglas de la IA
+
+            // 1. BICICLETA CLÁSICA (Máximo Ejercicio y Corta Distancia)
+            if (isShortDistance && wantsExercise && travelsSolo) {
+                recommendation = 'Bicicleta Clásica';
+                justification = 'Dadas las distancias cortas (menos de 5 km), tu alto interés en hacer ejercicio y la preferencia por viajar solo, la bicicleta clásica es la opción más saludable, económica y ecológica. Te proporciona el ejercicio que deseas sin depender de la asistencia eléctrica.';
+            } 
+            
+            // 2. BICICLETA ELÉCTRICA (Equilibrio: Ejercicio, Distancia y Velocidad)
+            else if (isMediumDistance && isHighActivity && (wantsSpeed || wantsExercise) && travelsSolo) {
+                recommendation = 'Bicicleta Eléctrica';
+                justification = 'Considerando tu interés en la actividad física, la necesidad de asistencia para cubrir distancias de 5-30 km más rápidamente y el deseo de ahorrar tiempo, la **bicicleta eléctrica** es la opción más equilibrada. Te permite mantenerte activo, cubrir distancias considerables con asistencia para mayor rapidez y manejarte solo. Aunque transportar objetos grandes "a menudo" puede ser un desafío para una bicicleta estándar, existen accesorios como alforjas de gran capacidad o remolques que pueden mitigar esta necesidad para tus compras o traslados específicos.';
+            } 
+
+            // 3. MOTOCICLETA (Velocidad, Distancia Larga, Baja Actividad)
+            else if ((answers.q1 === 'c' || answers.q1 === 'd') && wantsSpeed && isLowActivity && travelsSolo) { // Más de 15km, Velocidad, Poco ejercicio, Solo
+                recommendation = 'Motocicleta';
+                justification = 'Para trayectos largos y tu alta prioridad en la velocidad y el ahorro de tiempo, junto con tu bajo interés en el ejercicio, una motocicleta ofrece una solución eficiente para evadir el tráfico y reducir el tiempo de viaje. Es más económica en consumo y mantenimiento que un automóvil, pero conlleva los costos de impuestos, SOAT y combustible.';
+            } 
+            
+            // 4. AUTOMÓVIL/CARPOOLING (Comodidad, Carga, Familia)
+            else if (needsCarrying || answers.q1 === 'd' || answers.q3 === 'd') { // Si necesita llevar cosas/gente O trayecto muy largo O prioridad es Comodidad
+                recommendation = 'Automóvil Propio / Carpooling';
+                justification = 'Tu necesidad de viajar acompañado con frecuencia, transportar objetos voluminosos (compras, familia) y/o la alta prioridad en la comodidad y flexibilidad sugieren que el automóvil es la mejor opción. Si buscas mitigar el impacto ambiental y económico, considera el **Carpooling (carro compartido)** para los desplazamientos más frecuentes.';
+            }
+            
+            // 5. TRANSPORTE PÚBLICO (Ahorro y Larga Distancia/Mixto)
+            else if (answers.q1 === 'd' && wantsSavings) { // Larga Distancia y Ahorro
+                 recommendation = 'Transporte Público';
+                 justification = 'Para trayectos muy largos (más de 30 km) donde el ahorro es la máxima prioridad y viajar solo, el transporte público es la opción más rentable a largo plazo, evitando costos de propiedad, mantenimiento y parqueo. Puedes complementar con un patinete o bici plegable para la "última milla".';
+            }
+
+
+            // --- Contenido de la Respuesta (Fijo) ---
+            let ai_response = `
+                <h2>¡Tu Recomendación Personalizada está Lista!</h2>
+                
+                <h3 style="color: ${recommendation === 'Bicicleta Eléctrica' ? var(--color-secondary) : var(--color-primary)}; font-size: 1.5em; text-align: center;">Tu Recomendación es: ${recommendation}</h3>
+                
+                <h3>¿Por qué esta opción?</h3>
+                <p>${justification}</p>
+
+                ${recommendation === 'Bicicleta Eléctrica' ? `
+                    <h3>Beneficios Fiscales y Ayudas (Colombia)</h3>
+                    <p>En Colombia, las bicicletas eléctricas se benefician de un **IVA reducido al 5%** (en lugar del 19% general) siempre que cumplan con las características técnicas establecidas (potencia del motor y velocidad máxima asistida). Adicionalmente, **no están sujetas al impuesto vehicular anual ni requieren la compra del SOAT** (Seguro Obligatorio de Accidentes de Tránsito), lo que representa un ahorro significativo en costos recurrentes. También se benefician de exenciones de aranceles para su importación, lo que puede influir en un precio final más competitivo.</p>
+                    
+                    <h3>Implicaciones Económicas y Fiscales</h3>
+                    <p>El uso de la bicicleta eléctrica en Colombia implica un ahorro sustancial en costos operativos al eliminar por completo el gasto en combustible y reducir significativamente el mantenimiento comparado con vehículos a motor. Desde la perspectiva de la política fiscal, las exenciones y reducciones de impuestos para vehículos eléctricos, incluyendo bicicletas, son parte de la estrategia del gobierno colombiano para fomentar una movilidad más sostenible, alineada con la **Ley 1964 de 2019**. Esta política busca reducir la dependencia de combustibles fósiles, mejorar la calidad del aire en las ciudades y promover la salud pública a través de la actividad física.</p>
+                ` : ''}
+
+                <div class="ia-note">
+                    <strong>Nota del Sistema:</strong> Esta recomendación es generada por una lógica inteligente basada en la optimización de tus prioridades (Distancia, Velocidad, Ahorro, Ejercicio y Carga). Evalúa tus respuestas para ofrecer la opción más equilibrada a tu perfil de movilidad.
+                </div>
+            `;
+
+            // Mostrar el resultado y ocultar el formulario
+            document.getElementById('quizForm').style.display = 'none';
+            resultDiv.innerHTML = ai_response;
+            resultDiv.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
